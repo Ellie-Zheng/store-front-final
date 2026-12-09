@@ -4,17 +4,18 @@
     <router-link :to="`/product/${product.id}`">
       <h2>{{ product.name }}</h2>
     </router-link>
-      <p>{{ product.description }}</p>
-      <div class="product-details">
-        <div class="product-price">
-          <p class="price">{{ product.price }}</p>
-        </div>
-        <div class="product-controls">
-          <input type="number" v-model="quantity" min="1" class="quantity-input" />
-          <button @click="addToCart">Add to Cart</button>
-        </div>
+    <p>{{ product.description }}</p>
+    <div class="product-details">
+      <div class="product-price">
+        <!-- Display the product price in Canadian dollars -->
+        <p class="price">CAD ${{ Number(product.price).toFixed(2) }}</p>
+      </div>
+      <div class="product-controls">
+        <input type="number" v-model="quantity" min="1" class="quantity-input" />
+        <button @click="addToCart">Add to Cart</button>
       </div>
     </div>
+  </div>
 </template>
 
 <script>

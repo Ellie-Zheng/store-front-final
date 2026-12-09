@@ -14,8 +14,9 @@
         <tr v-for="item in cartItems" :key="item.product.id">
           <td>{{ item.product.name }}</td>
           <td>{{ item.quantity }}</td>
-          <td>{{ item.product.price }}</td>
-          <td>{{ getItemTotal(item) }}</td>
+          <!-- Display the unit price and item total in CAD -->
+          <td>CAD ${{ Number(item.product.price).toFixed(2) }}</td>
+          <td>CAD ${{ getItemTotal(item) }}</td>
           <td><button @click="removeFromCart(item)">Remove</button></td>
         </tr>
       </tbody>

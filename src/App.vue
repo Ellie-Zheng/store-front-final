@@ -1,12 +1,7 @@
 <template>
-  <TopNav :cartItemCount="cartItemCount"/>
-  <router-view
-    :products="products"
-    :cartItems="cartItems"
-    @addToCart="addToCart"
-    @removeFromCart="removeFromCart"
-    @submitOrder="submitOrder"
-  ></router-view>
+  <TopNav :cartItemCount="cartItemCount" />
+  <router-view :products="products" :cartItems="cartItems" @addToCart="addToCart" @removeFromCart="removeFromCart"
+    @submitOrder="submitOrder"></router-view>
 </template>
 
 <script>
@@ -108,11 +103,9 @@ export default {
 </script>
 
 <style>
+/* Replace the campus background with a clean electronics store background */
 body {
-  background-image: url('@/assets/algonquin.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed; /* Keeps the background in place when scrolling */
+  background-color: #f4f6f9;
   margin: 0;
   padding: 0;
 }

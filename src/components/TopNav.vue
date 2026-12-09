@@ -2,7 +2,8 @@
   <nav>
     <div class="logo">
       <a href="/">
-        <img src="/algonquin-pet-store.png" alt="Algonquin Pet Store Logo">
+        <!-- Replace the original Pet Store logo with the Best Buy logo -->
+        <img src="/best-buy-logo.jpg" alt="Best Buy Logo">
       </a>
     </div>
     <button class="hamburger" @click="toggleNav">
@@ -40,7 +41,8 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #3c673cd7;
+  /* Update the navigation bar colour for the Best Buy storefront */
+  background-color: #173b68;
   color: #fff;
   padding-top: 0.5rem;
   padding-left: 1rem;
@@ -52,8 +54,9 @@ nav {
   right: 0;
 }
 
+/* Adjust the logo size for the new storefront */
 nav img {
-  width: 60px;
+  width: 100px;
   height: auto;
 }
 
