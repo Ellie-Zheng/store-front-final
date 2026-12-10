@@ -20,6 +20,16 @@
           <td><button @click="removeFromCart(item)">Remove</button></td>
         </tr>
       </tbody>
+
+      <!-- Display the total amount of the shopping cart -->
+      <tfoot>
+        <tr>
+          <td colspan="3"><strong>Order Total</strong></td>
+          <td><strong>CAD ${{ cartTotal }}</strong></td>
+          <td></td>
+        </tr>
+      </tfoot>
+
     </table>
     <button class="checkout-button" @click="submitOrder">Checkout</button>
   </div>
@@ -35,6 +45,13 @@ export default {
   computed: {
     hasCartItems() {
       return this.cartItems.length > 0
+    },
+
+    // Calculate the total cost of all items in the shopping cart.
+    cartTotal() {
+      return this.cartItems.reduce((total, item) => {
+        return total + Number(item.product.price) * Number(item.quantity)
+      }, 0).toFixed(2)
     },
   },
   methods: {
